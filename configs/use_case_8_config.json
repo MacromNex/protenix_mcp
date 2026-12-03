@@ -1,0 +1,5 @@
+{
+  "_description": "Config for use_case_8_predict_rna_msa.py (RNA MSA-guided prediction)",
+  "_source": "Extracted from examples/use_case_8_predict_rna_msa.py",
+  "model_name": "protenix_base_default_v1.0.0"
+}

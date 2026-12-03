@@ -1,0 +1,6 @@
+{
+  "_description": "Config for use_case_3_msa_template_search.py (MSA + template search)",
+  "_source": "Extracted from examples/use_case_3_msa_template_search.py",
+  "msa_server_mode": "protenix",
+  "seqres_database_path": null
+}

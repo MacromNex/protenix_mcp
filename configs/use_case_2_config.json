@@ -1,0 +1,5 @@
+{
+  "_description": "Config for use_case_2_msa_search.py (protein MSA search)",
+  "_source": "Extracted from examples/use_case_2_msa_search.py",
+  "msa_server_mode": "protenix"
+}

@@ -1,0 +1,7 @@
+{
+  "_description": "Config for use_case_6_predict_multi_entity.py (protein+DNA+RNA+ligand+ion complex)",
+  "_source": "Extracted from examples/use_case_6_predict_multi_entity.py",
+  "ligand_mode": "ccd",
+  "model_name": "protenix_base_default_v1.0.0",
+  "use_msa": false
+}
