@@ -1,0 +1,41 @@
+{
+  "mcp_name": "protenix_v2_mcp",
+  "image": "protenix_v2_mcp:latest",
+  "image_size": "16.2GB (disk usage) / 5.29GB (content size)",
+  "gpu": true,
+  "docker_args": ["--gpus", "all", "--ipc=host"],
+  "docker_volumes": [],
+  "weights_baked": [
+    "protenix_data/checkpoint/protenix_base_default_v1.0.0.pt (sha256 2b7d5a8b...85ec04)",
+    "protenix_data/common/components.cif",
+    "protenix_data/common/components.cif.rdkit_mol.pkl",
+    "protenix_data/common/components.v20240608.cif",
+    "protenix_data/common/components.v20240608.cif.rdkit_mol.pkl",
+    "protenix_data/common/clusters-by-entity-40.txt",
+    "protenix_data/common/obsolete_release_date.csv",
+    "protenix_data/common/obsolete_to_successor.json",
+    "protenix_data/common/release_date_cache.json",
+    "protenix_data/common/seq_to_pdb_index.json",
+    "protenix_data/search_database/pdb_seqres_2022_09_28.fasta (PDB-seqres template DB, avoids first-run download for search_msa_and_templates/preprocess_inputs_full)"
+  ],
+  "smoke_test": {
+    "initialize": "pass",
+    "tools_list": 21,
+    "sync_call": {
+      "tool": "predict_structure",
+      "result": "pass",
+      "evidence": "GPU inference completed in 12.13s; wrote 5 .cif structures + 5 confidence JSONs; plddt=33.79 matches the README's documented ~34 for this no-MSA demo input (real model output, not mock)"
+    },
+    "async_job": {
+      "tool": "submit_structure_to_json_conversion",
+      "result": "pass",
+      "evidence": "job completed, wrote examples/data/7pzb.pdb -> 7pzb.json via the real `protenix json` CLI"
+    }
+  },
+  "known_issues": [
+    "repo/Protenix/protenix/model/triangular/triangular.py -> cuequivariance_ops_torch's fused triangle-multiplicative-update kernel Triton-JIT-compiles a small CUDA-utils helper on first use and needs a C compiler on $PATH; this is independent of the LAYERNORM_TYPE=torch workaround documented in README.md (which only bypasses a different, nvcc-dependent fused layernorm kernel). Without gcc/g++, predict_structure's subprocess exits 0 but writes no output files, writing a traceback to output_dir/<job_name>/ERR/<job_name>.txt instead -- a silent-looking failure caught only by inspecting the job log, not something the MCP surfaces as an error. Fixed in this image by installing gcc/g++/libc6-dev/make (matches repo/Protenix/Dockerfile, which installs the same for this reason). The locally verified env (./env) has no compiler either; it only worked there because the host happened to have a system gcc on $PATH outside the conda env.",
+    "Protenix repo (repo/Protenix/Dockerfile) also installs postgresql; omitted here as nothing in src/scripts references it and inference ran fine without it.",
+    "WARN: none observed -- the server does not print non-JSON lines to stdout during initialize/tools-list/tools-call in this image."
+  ],
+  "status": "success"
+}
